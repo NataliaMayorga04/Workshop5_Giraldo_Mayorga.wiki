@@ -7,4 +7,5 @@ El ESP32 recibe los datos de temperatura enviados por el Arduino y los guarda pa
 Por último,  el ESP32, utilizando su conexión a Internet, transmite los datos de temperatura junto con el estado de alerta (ya sea "Normal" o "Alto"). ThingSpeak recibe esta información y la muestra en un tablero de monitoreo en tiempo real, permitiendo a los usuarios supervisar el estado de la temperatura desde cualquier dispositivo con acceso a Internet. Este proceso de monitoreo y transmisión de datos se repite cada segundo, asegurando que el sistema mantenga un flujo constante de información sobre el estado de la temperatura. 
 
 
+
 ![image](https://github.com/user-attachments/assets/7a1a1ebe-04f8-45cb-aa21-53c9e94b9c4d)
