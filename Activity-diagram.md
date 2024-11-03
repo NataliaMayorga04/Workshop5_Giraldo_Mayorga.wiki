@@ -1,6 +1,6 @@
 ## Activity Diagram
 
-El diagrama ilustra de manera efectiva la interacción entre el hardware (Arduino (naranja oscuro) y ESP32 (naranja claro)) y el software (ThingSpeak (blanco)) para crear un sistema automatizado de monitoreo de temperatura con alertas remotas y locales. La naturaleza cíclica del sistema asegura un monitoreo continuo de la temperatura, alertas en tiempo real y análisis de datos históricos a través de la integración con IoT. 
+El diagrama ilustra la interacción entre el hardware (Arduino (naranja oscuro) y ESP32 (naranja claro)) y el software (ThingSpeak (blanco)) para crear un sistema automatizado de monitoreo de temperatura con alertas remotas y locales. La naturaleza cíclica del sistema asegura un monitoreo continuo de la temperatura, alertas en tiempo real y análisis de datos históricos a través de la integración con IoT. 
 
 El flujo de funcionamiento del sistema comienza con el Arduino UNO, que está conectado a un sensor de temperatura LM35. Este sensor detecta la temperatura ambiental y produce una señal analógica, luego convierte esta señal analógica en un valor digital utilizando su convertidor analógico a digital (ADC). Posteriormente, el Arduino UNO envía estos datos al ESP32 utilizando comunicación I2C. En esta configuración, el Arduino actúa como un dispositivo periférico que captura la información de temperatura y la transmite al ESP32, que cumple la función de controlador principal en el sistema. 
 
