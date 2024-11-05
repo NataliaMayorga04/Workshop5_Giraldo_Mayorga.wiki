@@ -5,9 +5,7 @@ El ESP32 fue el encargado de mandar la información de la temperatura por medio 
 
 En primer lugar se incluyen las librerías que se necesitan para el código.
 
-#include <Wire.h>
-#include <WiFi.h>
-#include "ThingSpeak.h"
+![image](https://github.com/user-attachments/assets/9162ab7c-390c-4787-81a3-d5e615bc5bc3)
 
 Se define que en el ESP32 el pin 15 es el encargado del LED, en el ssid se pone el nombre de la red WiFi a la que se va a conectar el dispositivo, en password la respectiva contraseña, en cuanto al myChannelNumber es aquel que sale en ThingSpeak como Channel ID y el myWriteAPIKey también se encuentra en ThingSpeak en la sección de API Keys.
 
@@ -19,54 +17,12 @@ const char* myWriteAPIKey = "I5VATHUNYST5K0O0";
 
 A continuación se crea el objeto WiFiClient llamado client para poder manejar las conexiones necesarias en ThingSpeak, en la función de setup() se configura el pin del LED como salida y comienza la comunicación serial. Después se inicializa el I2C como master y permitir la comunicación con slaves como el ARDUINO UNO por medio de I2C. Luego se inicia la conexión WiFi con el ssid y la contraseña. En el while se espera hasta que el ESP32 se conecte a la red WiFi, imprimiendo el estado de la conexión en el Monitor Serial, cuando se establece la conexión se imprime "connected". Por último, se inicializa la comunicación con ThingSpeak y se prepara el ESP32 para enviar datos a ThingSpeak.
 
-WiFiClient client;
+![image](https://github.com/user-attachments/assets/d059befd-7819-4825-988e-94b9dccff14a)
 
-void setup() {
-  pinMode(LEDPin, OUTPUT);
-  Serial.begin(115200);
-  Wire.begin(); 
-
-  WiFi.begin(ssid, password);
-  Serial.print("Connecting to WiFi...");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(WiFi.status());
-  }
-  Serial.println(" connected");
-
-  ThingSpeak.begin(client); 
-}
 
 La función loop() se encarga de leer y procesar los datos de temperatura, primero pide un byte de datos al slave con la dirección I2C número 8, el ARDUINO UNO. Si hay datos, lee el byte recibido y lo convierte en float para poder representar la temperatura en grados Celsius, después imprime esa temperatura en el Monitor Serial. Luego, verifica sí la temperatura es mayor o igual a 25 grados Celsius, en caso de que si, enciende el LED para indicar que se ha excedido la temperatura, de lo contrario el LED no se prende. Sigue con la preparación del valor de la temperatura para enviarlo a ThingSpeak, manda los datos a la plataforma IoT a través del número de canal y la API key, en el Monitor Serial se imprime un mensaje confirmando si el envio fue exitoso o no. Por último, espera un segundo antes de repetir todo el proceso. Cabe resaltar que hasta que el dato no cambie no va a aparecer que fue enviado con éxito, en el momento que se detecta una variación en la temperatura aparece el mensaje de enviado con éxito.
 
-void loop() {
-  Wire.requestFrom(8, 1); 
+![image](https://github.com/user-attachments/assets/f5546234-1d11-4c41-b3db-9378aae36c62)
 
-  if (Wire.available()) {
-    byte tempByte = Wire.read();
-    float temperatureC = (float)tempByte; 
 
-    Serial.print("Temperature: ");
-    Serial.print(temperatureC);
-    Serial.println(" C");
-
-    if (temperatureC >= 25.0) {
-      digitalWrite(LEDPin, HIGH);
-    } else {
-      digitalWrite(LEDPin, LOW);
-    }
-
-    ThingSpeak.setField(1, temperatureC);
-
-    int x = ThingSpeak.writeFields(myChannelNumber, myWriteAPIKey);
-    if (x == 200) {
-      Serial.println("Data sent to ThingSpeak.");
-    } else {
-      Serial.println("Failed to send data to ThingSpeak.");
-    }
-  }
-
-  delay(1000); 
-}
-
-2. ARDUINO UNO
+# ARDUINO UNO
