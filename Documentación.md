@@ -26,3 +26,22 @@ La función loop() se encarga de leer y procesar los datos de temperatura, prime
 
 
 # ARDUINO UNO
+
+El ARDUINO UNO se utiliza como slave, es aquel que capta la temperatura de forma analógica. El puerto utilizado para esto fue el COM4.
+
+Para comenzar se incluye la biblioteca Wire.h para así poder habilitar la comunicación I2C hacia otros dispositivos, luego se declara una constante tempSensorPin que asigna el pin analógico A0 al sensor LM35 (sensor de temperatura), también se inicializa una variable float temperatureC en 0, con el fin de que pueda guardar el valor de la temperatura en grados Celsius que se obtendrá del LM35.
+
+![image](https://github.com/user-attachments/assets/6e94b99f-8321-4a63-bf6e-5c7b367854e4)
+
+En la función setup() el ARDUINO inicia la comunicación serial, luego se une al I2C como slave con la dirección 8 usando Wire.begin(8) haciendo la prepación para conectarse con el master(ESP32) y por medio de la función requestEvent cada vez que el master solicite datos vía I2C, la función se ejecuta para enviar la temperatura.
+
+![image](https://github.com/user-attachments/assets/ed723919-603e-400e-b3e7-dad8d66caef4)
+
+En la función loop(), el ARDUINO lee el valor del LM35, primero utiliza analogRead(tempSensorPin) para la lectura analógica y la convierte a voltaje por medio de voltage = sensorValue * (5.0 / 1023.0). Después, calcula la temperatura en grados Celsius, imprime ese valor y espera un segundo antes de repetir el proceso.
+
+![image](https://github.com/user-attachments/assets/86599020-1bcc-4322-92d3-427af6bcc586)
+
+Finalmente, la función requestEvent() se ejecuta cuando el master I2C solicita datos, por lo tanto el ARDUINO convierte la temperatura actual guardada en temperatureC a un byte y la asigna a tempByte. Luego, envía ese byte al master, permitiendo que el master reciba el valor de la temperatura a través de I2C.
+
+![image](https://github.com/user-attachments/assets/bdcc84e5-e26c-47b2-a81c-917d371e9445)
+
