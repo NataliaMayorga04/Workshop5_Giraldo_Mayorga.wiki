@@ -9,11 +9,7 @@ En primer lugar se incluyen las librerías que se necesitan para el código.
 
 Se define que en el ESP32 el pin 15 es el encargado del LED, en el ssid se pone el nombre de la red WiFi a la que se va a conectar el dispositivo, en password la respectiva contraseña, en cuanto al myChannelNumber es aquel que sale en ThingSpeak como Channel ID y el myWriteAPIKey también se encuentra en ThingSpeak en la sección de API Keys.
 
-const int LEDPin = 15;
-const char* ssid = "Nombre de la red";
-const char* password = "Contraseña";
-unsigned long myChannelNumber = 2724542;
-const char* myWriteAPIKey = "I5VATHUNYST5K0O0";
+![image](https://github.com/user-attachments/assets/bfdef240-baba-4af4-8cf3-b9814c35c1bc)
 
 A continuación se crea el objeto WiFiClient llamado client para poder manejar las conexiones necesarias en ThingSpeak, en la función de setup() se configura el pin del LED como salida y comienza la comunicación serial. Después se inicializa el I2C como master y permitir la comunicación con slaves como el ARDUINO UNO por medio de I2C. Luego se inicia la conexión WiFi con el ssid y la contraseña. En el while se espera hasta que el ESP32 se conecte a la red WiFi, imprimiendo el estado de la conexión en el Monitor Serial, cuando se establece la conexión se imprime "connected". Por último, se inicializa la comunicación con ThingSpeak y se prepara el ESP32 para enviar datos a ThingSpeak.
 
