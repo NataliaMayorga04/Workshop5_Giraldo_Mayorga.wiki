@@ -15,9 +15,14 @@ La primera gráfica a la izquierda en la parte superior es una gráfica en donde
 
 Por ejemplo, a 23°C la alerta está apagada.
 
-![image](https://github.com/user-attachments/assets/b3998e4b-30b6-4805-b2b6-f74ff583e389)
+![image](https://github.com/user-attachments/assets/5e0a6b3b-09e8-4391-975e-12ef6381a18d)
 
 Mientras que a 25°C la alerta se prende.
 
-![image](https://github.com/user-attachments/assets/440699ce-7199-4604-8c15-83be9602c9cd)
+![image](https://github.com/user-attachments/assets/bbb8b30b-bf6c-4584-bffc-afde03dd37a9)
+
+En la gráfica del historial de la temperatura se ven las distintas mediciones a lo largo del tiempo. 
+
+![image](https://github.com/user-attachments/assets/23d60747-f745-4172-9aa1-a45d79d3966c)
+
 
