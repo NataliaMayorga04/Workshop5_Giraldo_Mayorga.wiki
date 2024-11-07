@@ -2,7 +2,7 @@
 
 Se envía data cada vez que la temperatura cambia.
 
-![image](https://github.com/user-attachments/assets/cc3f3d6c-5dbc-4169-b3d5-f0161aa36633)
+![image](https://github.com/user-attachments/assets/15aa93a6-7162-4e30-bfca-758cb9c416d7)
 
 
 # Output Serial Monitor ARDUINO UNO
