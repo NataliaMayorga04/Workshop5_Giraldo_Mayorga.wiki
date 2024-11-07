@@ -1,1 +1,3 @@
-Welcome to the Workshop5_Giraldo_Mayorga wiki!
+En la presenta Wiki se presenta el reporte sobre el workshop de "Layer Controller Design and Implementation and IoT Ecosystem Integration". En donde se utilizó un ESP32, Arduino UNO, LM35, una protoboard, un LED,  con el fin de enviar la temperatura que se toma desde el ESP32 hacía ThingSpeak en donde está el dashboard con el historial de las medidas tomadas de la temperatura con el LM35 que es un sensor de temperatura conectado al Arduino UNO, cuando se llega un una temperatura mayor o igual a 30°C el LED se va a prender indicando que se ha pasado de la temperatura mencionada. 
+
+Cabe mencionar que en nuestra solución, la temperatura que se utiliza como mínimo es 25°C ya que con nuestra temperatura corporal nos fue imposible llegar a 30°C. Sin embargo, la lógica es la misma para ambas temperaturas.
