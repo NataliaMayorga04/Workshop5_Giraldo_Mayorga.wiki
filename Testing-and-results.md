@@ -25,4 +25,7 @@ En la gráfica del historial de la temperatura se ven las distintas mediciones a
 
 ![image](https://github.com/user-attachments/assets/23d60747-f745-4172-9aa1-a45d79d3966c)
 
+![image](https://github.com/user-attachments/assets/9b9de10a-5a9e-494f-929c-14cdae5e2bb8)
+
+
 
